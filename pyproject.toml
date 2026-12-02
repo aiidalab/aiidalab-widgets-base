@@ -54,7 +54,7 @@ changelog = 'https://raw.githubusercontent.com/aiidalab/aiidalab-widgets-base/re
 dev = [
     "bumpver>=2023.1129",
     "pre-commit>=4.0",
-    "ty==0.0.89",
+    "ty==1.0.0",
     "pytest~=8.4.0",
     "pytest-cov~=5.0",
     "pytest-docker~=3.1.0",
@@ -114,7 +114,8 @@ include = [
   "aiidalab_widgets_base/viewers.py",
 ]
 [tool.ty.overrides.rules]
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
+missing-union-attribute = "ignore"
 
 [[tool.ty.overrides]]
 include = [
@@ -123,4 +124,5 @@ include = [
 [tool.ty.overrides.rules]
 not-subscriptable = "ignore"
 invalid-assignment = "ignore"
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
+missing-union-attribute = "ignore"

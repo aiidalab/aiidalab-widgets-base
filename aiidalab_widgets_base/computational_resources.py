@@ -596,7 +596,7 @@ class SshComputerSetup(ipw.VBox):
             self.password_message = (
                 f"Please enter {self.username.value}@{self.hostname.value}'s password:"
                 if message == b"Password:"
-                else f"Please enter {message.decode('utf-8')}"  # ty: ignore[unresolved-attribute]
+                else f"Please enter {message.decode('utf-8')}"  # ty: ignore[missing-union-attribute]
             )
             self._ssh_password.disabled = False
             self._continue_with_password_button.disabled = False
