@@ -50,7 +50,7 @@ def get_environment_fingerprint(encoding: str = "utf-8"):
     return base64.urlsafe_b64encode(zlib.compress(json_data.encode(encoding), level=9))
 
 
-def parse_environment_fingerprint(fingerprint: str, encoding="utf-8"):
+def parse_environment_fingerprint(fingerprint: bytes, encoding="utf-8") -> dict:
     """decode the environment fingerprint and return the data as a dictionary."""
     data = json.loads(
         zlib.decompress(base64.urlsafe_b64decode(fingerprint)).decode(encoding)

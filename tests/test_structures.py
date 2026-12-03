@@ -664,6 +664,7 @@ def test_smiles_widget_preserves_warning_after_canonicalization(monkeypatch):
 
     structure = widget._mol_from_smiles("O=CC=C")
 
+    assert structure is not None
     assert structure.get_chemical_formula() == "C3H4O"
     assert widget.output.value == (
         "Canonical SMILES: C=CC=O<br>RDKit WARNING: Missing MMFF94/UFF parameters"
