@@ -28,16 +28,18 @@ def test_hidden_structure_viewer_recovers_and_preserves_selection(
     toggle.click()
     wait.until(lambda _: all(canvas_size() or [0, 0]))
     wait.until(
-        lambda _: driver.find_element(By.CLASS_NAME, "viewport-camera-state").text
-        != "[]"
+        lambda _: (
+            driver.find_element(By.CLASS_NAME, "viewport-camera-state").text != "[]"
+        )
     )
     driver.find_element(
         By.XPATH, "//label[text()='Select atoms:']/following-sibling::input"
     ).send_keys("1 2")
     driver.find_element(By.XPATH, '//button[text()="Apply selection"]').click()
     wait.until(
-        lambda _: "Distance:"
-        in driver.find_element(By.CLASS_NAME, "structure-viewer").text
+        lambda _: (
+            "Distance:" in driver.find_element(By.CLASS_NAME, "structure-viewer").text
+        )
     )
     original_camera = driver.find_element(By.CLASS_NAME, "viewport-camera-state").text
     canvas = driver.find_element(By.CSS_SELECTOR, ".structure-viewer canvas")
@@ -45,8 +47,10 @@ def test_hidden_structure_viewer_recovers_and_preserves_selection(
         35, 20
     ).release().perform()
     wait.until(
-        lambda _: driver.find_element(By.CLASS_NAME, "viewport-camera-state").text
-        != original_camera
+        lambda _: (
+            driver.find_element(By.CLASS_NAME, "viewport-camera-state").text
+            != original_camera
+        )
     )
     previous = {"value": None, "changed_at": time.monotonic()}
 
