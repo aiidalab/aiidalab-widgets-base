@@ -52,17 +52,20 @@ def test_hidden_structure_viewer_recovers_and_preserves_selection(
             != original_camera
         )
     )
-    previous = {"value": None, "changed_at": time.monotonic()}
+    camera_value = ""
+    camera_changed_at = time.monotonic()
 
     def camera_stopped(_):
+        nonlocal camera_value, camera_changed_at
         value = driver.find_element(By.CLASS_NAME, "viewport-camera-state").text
-        if value != previous["value"]:
-            previous.update(value=value, changed_at=time.monotonic())
-        return time.monotonic() - previous["changed_at"] >= 0.5
+        if value != camera_value:
+            camera_value = value
+            camera_changed_at = time.monotonic()
+        return time.monotonic() - camera_changed_at >= 0.5
 
     # NGL's mouse rotation can continue briefly after the button is released.
     wait.until(camera_stopped)
-    camera = json.loads(previous["value"])
+    camera = json.loads(camera_value)
 
     toggle.click()
     toggle.click()
