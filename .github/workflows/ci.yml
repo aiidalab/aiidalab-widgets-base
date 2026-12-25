@@ -86,10 +86,16 @@ jobs:
                   tar xf geckodriver-v0.30.0-linux64.tar.gz -C /usr/local/bin
               if: matrix.browser == 'Firefox'
 
+            - name: Install software rendering support
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+
             - name: Run pytest
-              run: pytest --tb=line -v --driver ${{ matrix.browser }} tests_notebooks
+              run: xvfb-run -a pytest --tb=short -v --driver ${{ matrix.browser }} tests_notebooks
               env:
                   TAG: ${{ matrix.docker-tag }}
+                  LIBGL_ALWAYS_SOFTWARE: '1'
 
             - name: Upload screenshots as artifacts
               if: always()
