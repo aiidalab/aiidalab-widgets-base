@@ -9,7 +9,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as ec
 from selenium.webdriver.support.wait import WebDriverWait
 
-
 VIEW_STATE = """
 const view = window.structureViewportTestView;
 const viewer = view?.stage?.viewer;
@@ -125,8 +124,9 @@ def test_hidden_structure_viewer_recovers_and_preserves_selection(
     driver.find_element(By.XPATH, '//button[text()="Apply selection"]').click()
     until(
         "atom selection applied",
-        lambda _: "Distance:"
-        in driver.find_element(By.CLASS_NAME, "structure-viewer").text,
+        lambda _: (
+            "Distance:" in driver.find_element(By.CLASS_NAME, "structure-viewer").text
+        ),
     )
     original_camera = camera()
     canvas = driver.find_element(By.CSS_SELECTOR, ".structure-viewer canvas")
