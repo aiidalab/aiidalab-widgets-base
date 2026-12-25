@@ -13,7 +13,9 @@
     function repair() {
         frame = null;
         if (closed || !view.el.isConnected) return;
-        const canvas = view.stage.viewer.renderer.domElement;
+        // NGL keeps its fallback message when WebGL context creation fails.
+        const canvas = view.stage.viewer?.renderer?.domElement;
+        if (!canvas) return;
         needsFraming ||= canvas.width === 0 || canvas.height === 0;
         const bounds = view.el.getBoundingClientRect();
         const sidebar = view.stage_widget?.sidebar?.dom;
