@@ -118,11 +118,19 @@ def final_screenshot(request, screenshot_dir, selenium):
 
 @pytest.fixture
 def firefox_options(firefox_options):
-    firefox_options.add_argument("--headless")
+    # Firefox's headless backend may not provide WebGL. CI uses Xvfb + Mesa.
+    if not os.environ.get("DISPLAY"):
+        firefox_options.add_argument("--headless")
+    firefox_options.set_preference("webgl.force-enabled", True)
+    firefox_options.set_preference("webgl.forbid-software", False)
     return firefox_options
 
 
 @pytest.fixture
 def chrome_options(chrome_options):
     chrome_options.add_argument("--headless")
+    # The CI runner has no hardware GPU; explicitly enable software WebGL.
+    chrome_options.add_argument("--use-gl=angle")
+    chrome_options.add_argument("--use-angle=swiftshader-webgl")
+    chrome_options.add_argument("--enable-unsafe-swiftshader")
     return chrome_options

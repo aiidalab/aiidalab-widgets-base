@@ -22,6 +22,25 @@ def ch_structure():
     )
 
 
+def test_structure_viewport_hook_is_replayed_when_ngl_view_is_recreated(ch_structure):
+    widget = viewers.StructureDataViewer(ch_structure)
+    try:
+        hooks = [
+            message
+            for message in widget._viewer._ngl_msg_archive
+            if message["methodName"] == "executeCode"
+        ]
+        assert len(hooks) == 1
+        assert hooks[0]["fire_embed"] is True
+        assert hooks[0]["args"][0]
+        np.testing.assert_array_equal(
+            widget.structure.positions, ch_structure.positions
+        )
+    finally:
+        widget._viewer.close()
+        widget.close()
+
+
 @pytest.mark.usefixtures("aiida_profile_clean")
 def test_pbc_structure_data_viewer(structure_data_object):
     """Test the periodicity of the structure viewer widget."""

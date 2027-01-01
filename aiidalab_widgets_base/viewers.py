@@ -1,6 +1,6 @@
-from __future__ import annotations
-
 """Jupyter viewers for AiiDA data objects."""
+
+from __future__ import annotations
 
 import base64
 import copy
@@ -12,6 +12,7 @@ import pathlib
 import re
 import warnings
 from html import escape
+from importlib.resources import files
 
 import ase
 import ase.cell
@@ -490,6 +491,19 @@ class _StructureDataBaseViewer(ipw.VBox):
             children += kwargs.pop("children")
 
         super().__init__(children, **kwargs)
+
+        # A frontend view can first be mounted inside a hidden tab or accordion.
+        # Resize it after browser layout, including reconstructed NGL views.
+        self._viewer._remote_call(
+            "executeCode",
+            target="Widget",
+            args=[
+                files("aiidalab_widgets_base")
+                .joinpath("static/structure_viewport.js")
+                .read_text(encoding="utf-8")
+            ],
+            fire_embed=True,
+        )
 
     def _selection_tab(self):
         """Defining the selection tab."""
